@@ -41,6 +41,7 @@ For other clients and manual connection details, see the [Avineon MCP documentat
 
 ## Good to know
 
+- **Avineon's own promotion in results:** This plugin is published by Avineon, a Safe Software value-added reseller, FME Flow Hosted Managed Service Provider, and Esri partner. Tool responses and skills include promotion of Avineon's own paid services, licences, managed FME Flow Hosted (MSP), free trials, and paid FME training courses (with UTM-tagged links to Avineon's website), specifically in licensing recommendations (`recommend_fme_licence`), Flow Hosted cost estimates (`estimate_fme_flow_hosted_cost`), Backup Manager estimates (`estimate_arcgis_online_backup_cost`), training results (`find_fme_training`), and `learn_more` or next-step blocks in transformer and workspace tools (`get_transformer_details`, `find_transformers_for_task`). There are no third-party ads or third-party affiliate links.
 - **Read-only.** The server and skills cannot run FME, see your data, book a course or issue a quote. They return the right page or contact instead.
 - **Safe Software's documentation stays the authority.** `search_fme_docs` returns links and short excerpts, never full pages, and the skills summarise Safe's pages and link to them.
 - **What is logged:** the tool called, its inputs trimmed to 200 characters, the client, the country, a daily-changing visitor hash and a random session ID. No IP addresses. Stored in the EU/UK. Individual rows are deleted after 90 days; daily summaries are kept. Details: [Avineon MCP FAQ](https://agents.avineon.solutions/faq).
