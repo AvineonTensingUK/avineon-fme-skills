@@ -6,7 +6,7 @@ A free, public, read-only [Model Context Protocol](https://modelcontextprotocol.
 https://agents.avineon.solutions/mcp
 ```
 
-Streamable HTTP, no sign-in, no API key. The server is hosted by Avineon; this repository holds the agent skills, a Claude Code plugin, a stdio bridge for clients that need one, and the listing files for MCP directories. Set-up guides, example prompts and an FAQ are at [agents.avineon.solutions](https://agents.avineon.solutions/).
+Streamable HTTP, no sign-in, no API key. The server is hosted by Avineon; this repository holds the agent skills, a Claude plugin, and the listing files for MCP directories. Set-up guides, example prompts and an FAQ are at [agents.avineon.solutions](https://agents.avineon.solutions/).
 
 ## What it can answer
 
@@ -49,7 +49,7 @@ claude mcp add --transport http avineon https://agents.avineon.solutions/mcp
 }
 ```
 
-**Clients that only start local (stdio) servers:** use the bridge [mcp-remote](https://www.npmjs.com/package/mcp-remote), directly or with the [Dockerfile](Dockerfile) in this repository:
+**Clients that only start local (stdio) servers:** use the bridge [mcp-remote](https://www.npmjs.com/package/mcp-remote):
 
 ```json
 {

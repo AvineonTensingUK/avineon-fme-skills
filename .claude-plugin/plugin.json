@@ -1,5 +1,6 @@
 {
   "name": "avineon",
+  "version": "0.2.5",
   "displayName": "Avineon FME skills",
   "description": "Agent skills for FME tasks (workspace planning, licences, training, FME Flow Hosted costs, FME and MCP) and the Avineon MCP server they use.",
   "author": {
@@ -7,6 +8,7 @@
     "url": "https://www.avineon-tensing.com"
   },
   "homepage": "https://agents.avineon.solutions/skills",
+  "privacyPolicyUrl": "https://www.avineon.com/en/privacy-policy",
   "keywords": [
     "fme",
     "gis",
