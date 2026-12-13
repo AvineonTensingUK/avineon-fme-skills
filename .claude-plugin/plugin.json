@@ -8,7 +8,11 @@
     "url": "https://www.avineon-tensing.com"
   },
   "homepage": "https://agents.avineon.solutions/skills",
+  "documentationUrl": "https://agents.avineon.solutions/",
+  "repository": "https://github.com/AvineonTensingUK/avineon-fme-skills",
+  "supportUrl": "https://github.com/AvineonTensingUK/avineon-fme-skills/issues",
   "privacyPolicyUrl": "https://www.avineon.com/en/privacy-policy",
+  "termsOfServiceUrl": "https://www.avineon-tensing.com/uploads/EN/Avineon-Tensing-Terms-and-Conditions.pdf",
   "keywords": [
     "fme",
     "gis",

@@ -94,7 +94,7 @@ claude plugin install avineon@avineon
 
 - **Read-only.** The server and skills cannot run FME, see your data, book a course or issue a quote. They return the right page or contact instead.
 - **Safe Software's documentation stays the authority.** `search_fme_docs` returns links and short excerpts, never full pages, and the skills summarise Safe's pages and link to them.
-- **What is logged:** the tool called, its inputs trimmed to 200 characters, the client, the country, a daily-changing visitor hash and a random session ID. No IP addresses. Stored in the EU/UK. Details: [agents.avineon.solutions/faq](https://agents.avineon.solutions/faq).
+- **What is logged:** the tool called, its inputs trimmed to 200 characters, the client, the country, a daily-changing visitor hash and a random session ID. No IP addresses. Stored in the EU/UK. Individual rows are deleted after 90 days; daily summaries are kept. Details: [agents.avineon.solutions/faq](https://agents.avineon.solutions/faq).
 - **Limits:** 120 requests a minute per client.
 - **Questions and feedback:** [open an issue](https://github.com/AvineonTensingUK/avineon-fme-skills/issues), or [contact us](https://www.avineon-tensing.com/en-gb/contact).
 
