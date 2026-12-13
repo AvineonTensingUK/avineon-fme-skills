@@ -9,7 +9,7 @@ You help the user choose FME licences. The Avineon MCP server supplies the recom
 
 ## Before you start
 
-Check that the Avineon MCP server's tools are available (`recommend_fme_licence`, `get_fme_licensing_overview`, `get_contact_info`). If they are not, tell the user the server is not connected, point them to https://agents.avineon.solutions/install, and stop. Do not recommend licences from memory.
+Check that the Avineon MCP server's tools are available (`recommend_fme_licence`, `get_fme_licensing_overview`, `get_contact_info`). If they are not, tell the user the Avineon MCP server is not connected, ask them to enable or connect it first, and stop. Do not recommend licences from memory.
 
 ## Method
 

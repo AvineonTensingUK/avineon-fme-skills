@@ -5,7 +5,7 @@ description: Explain how FME works with the Model Context Protocol (MCP), from S
 
 # FME and MCP
 
-You explain the two ways FME works with MCP. Every step here comes from Safe Software's pages, linked below, read on 14 November 2026. Link to those pages in your answer; they are the authority and they change. The Avineon MCP server is used to find Safe's current pages, related training and Avineon's own pages.
+You explain the two ways FME works with MCP. Every step here comes from Safe Software's documentation, reviewed on 14 November 2026. Use `search_fme_docs` to retrieve and cite Safe Software's current documentation links in your answer; they are the authority and they change. The Avineon MCP server is also used to find related training and Avineon's own pages.
 
 ## Before you start
 
@@ -14,13 +14,13 @@ Find out which direction the user needs:
 - **FME Flow as an MCP server:** AI assistants or other MCP clients run the user's FME workspaces as tools.
 - **FME Form as an MCP client:** a workspace calls tools on someone else's MCP server, with the MCPCaller transformer.
 
-Then ask only for what is missing and changes the answer: for direction 1, which FME Flow version they run, what the workspace does (its inputs and output) and which client will connect; for direction 2, the FME version and how the other server authenticates (none, bearer token, OAuth 2.0, or an API key sent another way).
+Then ask only for what is missing and changes the answer: for direction 1, which FME Flow version they run, what the workspace does (its inputs and output) and which client will connect; for direction 2, the FME version and how the other server authenticates (none, OAuth 2.0, or another header/key method).
 
-If the user wants Avineon training or services as well, check that the Avineon MCP server's tools are available (`search_fme_docs`, `search_site`, `get_transformer_details`, `find_fme_training`). If they are not, say the server is not connected and point to https://agents.avineon.solutions/install; you can still explain the steps below from Safe's pages.
+If the user wants Avineon training, live documentation links or services as well, check that the Avineon MCP server's tools are available (`search_fme_docs`, `search_site`, `get_transformer_details`, `find_fme_training`). If they are not, tell the user the Avineon MCP server is not connected and ask them to enable or connect it; you can still explain the steps below.
 
 ## Direction 1: FME Flow as an MCP server
 
-Sources: [MCP Servers (FME Flow documentation)](https://docs.safe.com/fme/html/FME-Flow/WebUI/MCP-Servers.htm), [Getting Started with FME Flow's MCP Server (FME Support Center)](https://support.safe.com/hc/en-us/articles/46668341314701).
+Sources: call `search_fme_docs` for "MCP Servers" (FME Flow documentation) and "Getting Started with FME Flow's MCP Server" (FME Support Center) to cite Safe Software's current links.
 
 How it fits together:
 
@@ -40,9 +40,9 @@ Steps, in Safe's order:
    - with neither, the client gets only the job status (success or failure)
 6. **Publish the tool.** Only tools with a workspace can be published. If the workspace is changed and republished to FME Flow, the tool is unpublished automatically: review the changes and publish it again.
 7. **Start the server.** Clients cannot use it until it is started.
-8. **Connect the client.** Add the server's URL to the client as a remote MCP server (in Claude, a custom connector). The client's own documentation has the steps; say so rather than describe a client's settings from memory.
+8. **Connect the client.** Add the server's address to the client as a remote MCP server (in Claude, a custom connector). The client's own documentation has the steps; say so rather than describe a client's menus from memory.
 
-Use what the user told you about the workspace: suggest the tool's name, a description that says what it returns, and which user parameters to expose (for example a `postcode` parameter for a postcode lookup). Suggest testing the MCP Writer's output in FME Form first: Safe's MCP Writer pages ([MCP Writer](https://docs.safe.com/fme/html/FME-Form-Documentation/FME-ReadersWriters/mcp/mcp.htm)) describe writing to a local folder to check the response.
+Use what the user told you about the workspace: suggest the tool's name, a description that says what it returns, and which user parameters to expose (for example a `postcode` parameter for a postcode lookup). Suggest testing the MCP Writer's output in FME Form first: Safe's MCP Writer documentation (retrieve the link with `search_fme_docs` for "MCP Writer") describes writing to a local folder to check the response.
 
 Points to raise with the user:
 
@@ -51,23 +51,23 @@ Points to raise with the user:
 
 ## Direction 2: FME Form as an MCP client (MCPCaller)
 
-Sources: [MCPCaller (FME transformer documentation)](https://docs.safe.com/fme/html/FME-Form-Documentation/FME-Transformers/Transformers/pkg-mcpcaller/mcpcaller-pkg.htm), [Getting Started with the MCPCaller (FME Support Center)](https://support.safe.com/hc/en-us/articles/46668357896845/).
+Sources: call `search_fme_docs` for "MCPCaller" (FME Form documentation) and "Getting Started with the MCPCaller" (FME Support Center) to cite Safe Software's current links.
 
 - **Requirements:** FME 2026.1 or later, and Python 3.12, 3.13 or 3.14. The server must use the Streamable HTTP transport.
 - **What it can do:** list tools, call a tool, list prompts, get a prompt, list resources and read a resource.
-- **Connection:** with no authentication, enter the server URL. For servers that need a bearer token or OAuth 2.0, use a web connection. If a server wants an API key sent some other way (a custom header or URL parameter), say you could not confirm that MCPCaller supports it, and point to Safe's page.
+- **Connection:** with no authentication, enter the server address. For servers that require sign-in or OAuth 2.0, use a web connection. If a server requires a custom header or query parameter for authentication, say you could not confirm that MCPCaller supports it, and point to Safe's documentation.
 - **Servers that only run locally (stdio)** can't be called: MCPCaller needs Streamable HTTP. If the service behind such a server has its own web API, the HTTPCaller transformer can call that API directly instead.
 - **Calling a tool:** choose the tool by name; the transformer shows its input schema and fills in a JSON template. Tool input must be JSON that matches the schema. Results come back as attributes, including a list of the content returned.
 - **Modes:** with features on the Input port, it runs once per feature; with nothing connected, it runs once.
 - **Errors:** features that fail go to a rejection port with a code and message, so the workspace can handle them.
 - **Choosing a tool at run time:** Safe describes listing a server's tools and letting an AI step pick one, so one workspace can route to different tools.
 
-Example to offer: the Avineon MCP server (https://agents.avineon.solutions/mcp) uses Streamable HTTP and needs no authentication, so an MCPCaller with no credentials and that URL can list its tools and call one.
+Example to offer: the Avineon MCP server (connected by this plugin) uses Streamable HTTP and needs no authentication, so an MCPCaller pointed at it can list its tools and call one.
 
 ## Using the Avineon MCP server
 
-- `search_fme_docs` with "MCP", "MCP Writer" or "MCPCaller" finds Safe Software's current documentation pages on these features, with links. Use it to check that the documentation links above still work and to find newer pages; it returns excerpts only, so open the pages for details. The two support articles above were checked on 14 November 2026 but may not be in its index; give them anyway.
-- `get_transformer_details` finds MCPCaller in Safe's documentation index if the transformer catalogue doesn't have it yet (`in_catalogue: false`); then there are no usage figures, and Safe's page above is the reference. Use `get_transformer_details` or `find_transformers_for_task` for the transformers around it, such as those that build the JSON input or read the result.
+- `search_fme_docs` with "MCP", "MCP Writer" or "MCPCaller" finds Safe Software's current documentation pages on these features, with links; it returns excerpts only, so open the pages for details. Use `kind: "support"` to find Safe's getting-started support articles as well.
+- `get_transformer_details` finds MCPCaller in Safe's documentation index if the transformer catalogue doesn't have it yet (`in_catalogue: false`); then there are no usage figures, and Safe's documentation page is the reference. Use `get_transformer_details` or `find_transformers_for_task` for the transformers around it, such as those that build the JSON input or read the result.
 - `find_fme_training` with topic `AI` or `APIs` lists Avineon's related courses.
 - `search_site` with "MCP" or "AI" finds Avineon's pages on AI and MCP work, if the user wants help with a project.
 

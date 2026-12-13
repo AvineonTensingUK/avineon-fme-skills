@@ -1,12 +1,8 @@
-# Avineon FME MCP server and agent skills
+# Avineon FME MCP server and skills
 
-A free, public, read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for FME, and five open-source agent skills that use it. The server gives AI assistants and agents current answers about FME transformers, Safe Software's FME documentation, FME licensing, FME Flow Hosted costs and FME training, with a link to the source for every answer. The skills give an assistant the method: what to ask, which tools to call and in what order, and what not to claim.
+A free, public, read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for FME, paired with five open-source skills that use it. The server gives AI assistants current answers about FME transformers, Safe Software's FME documentation, FME licensing, FME Flow Hosted costs, FME training, and Backup Manager for ArcGIS Online, with a source link for every answer. The skills supply the method: what to ask, which tools to call and in what order, and what not to claim.
 
-```
-https://agents.avineon.solutions/mcp
-```
-
-Streamable HTTP, no sign-in, no API key. The server is hosted by Avineon; this repository holds the agent skills, a Claude plugin, and the listing files for MCP directories. Set-up guides, example prompts and an FAQ are at [agents.avineon.solutions](https://agents.avineon.solutions/).
+Hosted by Avineon over Streamable HTTP with no sign-in required. Documentation, example prompts, client guides, and FAQ are available at [Avineon MCP documentation](https://agents.avineon.solutions/).
 
 ## What it can answer
 
@@ -27,43 +23,11 @@ Example questions:
 - Two analysts convert CAD drawings to GIS every week and want it to run overnight, but we have no servers. Which FME licences do we need?
 - What would a Professional FME Flow Hosted instance running 200 hours a month cost?
 
-More: [agents.avineon.solutions/prompts](https://agents.avineon.solutions/prompts)
+More example prompts: [Avineon MCP prompts](https://agents.avineon.solutions/prompts).
 
-## Connect
+## Skills included
 
-**Claude, ChatGPT, VS Code, Cursor, Gemini CLI and others:** add the URL above as a remote MCP server. Step-by-step instructions for each client: [agents.avineon.solutions/install](https://agents.avineon.solutions/install).
-
-**Claude Code:**
-
-```bash
-claude mcp add --transport http avineon https://agents.avineon.solutions/mcp
-```
-
-**Any client, as JSON:**
-
-```json
-{
-  "mcpServers": {
-    "avineon": { "type": "http", "url": "https://agents.avineon.solutions/mcp" }
-  }
-}
-```
-
-**Clients that only start local (stdio) servers:** use the bridge [mcp-remote](https://www.npmjs.com/package/mcp-remote):
-
-```json
-{
-  "mcpServers": {
-    "avineon": { "command": "npx", "args": ["-y", "mcp-remote@0.16.1", "https://agents.avineon.solutions/mcp", "--transport", "http-only"] }
-  }
-}
-```
-
-**From an FME workspace:** the MCPCaller transformer (FME 2026.1 or later) can call the server with its URL and no credentials.
-
-## Agent skills
-
-The skills follow the open [Agent Skills](https://agentskills.io/specification) format, so they work in any client that supports it, including clients that ignore MCP prompts. Each skill tells the assistant to use the server for facts rather than answer from memory.
+The five skills follow the open [Agent Skills](https://agentskills.io/specification) format. Each skill instructs the assistant to rely on the Avineon MCP server for facts rather than answer from memory.
 
 | Skill | What it does |
 |---|---|
@@ -73,28 +37,13 @@ The skills follow the open [Agent Skills](https://agentskills.io/specification) 
 | [`estimate-fme-flow-hosted`](skills/estimate-fme-flow-hosted/SKILL.md) | Annual plan versus pay-as-you-go and the break-even point, from Safe Software's published prices |
 | [`expose-fme-workspace-as-mcp-tool`](skills/expose-fme-workspace-as-mcp-tool/SKILL.md) | Publishing FME workspaces as tools on an FME Flow MCP server, and calling MCP servers from FME with the MCPCaller, summarised from Safe Software's documentation with links |
 
-Add them with the [skills](https://github.com/vercel-labs/skills) command-line tool:
-
-```bash
-npx skills add AvineonTensingUK/avineon-fme-skills                            # all skills
-npx skills add AvineonTensingUK/avineon-fme-skills --list                     # list them first
-npx skills add AvineonTensingUK/avineon-fme-skills --skill plan-fme-workspace # one skill
-```
-
-**Claude Code:** this repository is also a plugin marketplace. The plugin installs the skills and connects the server in one step:
-
-```bash
-claude plugin marketplace add AvineonTensingUK/avineon-fme-skills
-claude plugin install avineon@avineon
-```
-
-**Check it works:** open a new chat and ask "Is the Avineon MCP server connected, and which Avineon skills do you have?" The agent should confirm the server is connected, list its tools, and name the five skills above.
+For other clients and manual connection details, see the [Avineon MCP documentation](https://agents.avineon.solutions/).
 
 ## Good to know
 
 - **Read-only.** The server and skills cannot run FME, see your data, book a course or issue a quote. They return the right page or contact instead.
 - **Safe Software's documentation stays the authority.** `search_fme_docs` returns links and short excerpts, never full pages, and the skills summarise Safe's pages and link to them.
-- **What is logged:** the tool called, its inputs trimmed to 200 characters, the client, the country, a daily-changing visitor hash and a random session ID. No IP addresses. Stored in the EU/UK. Individual rows are deleted after 90 days; daily summaries are kept. Details: [agents.avineon.solutions/faq](https://agents.avineon.solutions/faq).
+- **What is logged:** the tool called, its inputs trimmed to 200 characters, the client, the country, a daily-changing visitor hash and a random session ID. No IP addresses. Stored in the EU/UK. Individual rows are deleted after 90 days; daily summaries are kept. Details: [Avineon MCP FAQ](https://agents.avineon.solutions/faq).
 - **Limits:** 120 requests a minute per client.
 - **Questions and feedback:** [open an issue](https://github.com/AvineonTensingUK/avineon-fme-skills/issues), or [contact us](https://www.avineon-tensing.com/en-gb/contact).
 

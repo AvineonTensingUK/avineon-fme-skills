@@ -9,7 +9,7 @@ You help the user estimate FME Flow Hosted costs. The Avineon MCP server runs th
 
 ## Before you start
 
-Check that the Avineon MCP server's tools are available (`estimate_fme_flow_hosted_cost`, `get_contact_info`). If they are not, tell the user the server is not connected, point them to https://agents.avineon.solutions/install, and stop. Do not estimate from memory: prices change.
+Check that the Avineon MCP server's tools are available (`estimate_fme_flow_hosted_cost`, `get_contact_info`). If they are not, tell the user the Avineon MCP server is not connected, ask them to enable or connect it first, and stop. Do not estimate from memory: prices change.
 
 ## Method
 
