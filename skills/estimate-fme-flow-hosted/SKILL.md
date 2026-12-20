@@ -31,9 +31,9 @@ Check that the Avineon MCP server's tools are available (`estimate_fme_flow_host
 
 ## Rules
 
-- **Published prices and price age:** All prices are Safe Software's published list prices in US dollars, as returned by the tool. Check `pricing.published` — if `published` is more than a year old, say so plainly, AND report `last_verified` (when Avineon last checked Safe's prices). Pass on the pricing source, any `prices_age_note` and the disclaimer: prices change, so confirm before buying.
+- **Published prices, estimates and price age:** Label every result clearly as an **estimate and general information only** (not a binding quote). All prices are Safe Software's published list prices in US dollars, as returned by the tool, and Safe Software's prices and licence terms change from time to time. Check `pricing.published` — if `published` is more than a year old, say so plainly, AND report `last_verified` (when Avineon last checked Safe's prices). Pass on the pricing `source`, `current_pricing_url`, `licence_terms_url`, any `prices_age_note` and the `disclaimer` so the user can verify Safe Software's current pricing and licence terms before buying.
 - **Annual plan data allowance (USD, not GB):** The annual plan includes up to $X a year of storage, backup and data-transfer costs (in US dollars — not GB). If the result shows a data overage, include it in the comparison.
 - Pass on the tool's notes, including any `excludes` or `currency_note` (such as Avineon MSP management fee, static IP, VAT, or GBP/EUR quotes on request) and the third option of FME Flow Hosted bundled with an FME Platform subscription (quoted).
 - Show the inputs and defaults you used, so the user can correct them.
 - Do not round in a way that changes which option is cheaper.
-- This is an estimate, not a quote.
+- This is an estimate and general information only, not a quote. FME is a registered trademark of Safe Software Inc. Built and supported by Avineon, not by Safe Software.

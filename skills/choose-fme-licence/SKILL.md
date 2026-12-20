@@ -42,5 +42,6 @@ Check that the Avineon MCP server's tools are available (`recommend_fme_licence`
 - Describe **FME Flow Hosted** accurately as hosted by **Safe Software** and optionally managed by **Avineon** as a Managed Service Provider (MSP) — do not repeat contradictory website copy claiming Avineon hosts it or that engines are purchased separately on Flow Hosted.
 - Translate English `why` explanations and tool notes into the user's language when answering in Dutch, Flemish or French.
 - Do not promise discounts, terms or delivery times.
-- The recommendation is a starting point, not a binding quote. Say so if the user is about to buy.
+- The recommendation is general information and a starting point only, not a binding quote or licence determination. Safe Software's prices and licence terms change from time to time — always state that the answer is general information only, and pass on the `safe_software_links` (`current_pricing` and `licence_terms`) and `disclaimer` returned by the tool.
 - Use the current product names: FME Form (formerly FME Desktop), FME Flow (formerly FME Server), FME Flow Hosted (formerly FME Cloud).
+- FME is a registered trademark of Safe Software Inc. This plugin, its skills and the Avineon MCP server are built and supported by Avineon, not by Safe Software.
